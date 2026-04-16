@@ -21,7 +21,7 @@ public class CharacterFrequencyCounter {
     public CharacterFrequencyCounter(String input) {
         frequencyMap = new HashMap<>();
         processString(input);
-    }
+    } 
 
     /**
      * Processes the input string and updates the frequency map with counts of each
@@ -60,7 +60,7 @@ public class CharacterFrequencyCounter {
      */
     public double getRelativePercentage(char c) {
         c = Character.toLowerCase(c);
-        int charCount = frequencyMap.get(c);
+        int charCount = frequencyMap.getOrDefault(c, 0);
 
         return ((double) charCount / totalCharacterCount) * 100;
     }
